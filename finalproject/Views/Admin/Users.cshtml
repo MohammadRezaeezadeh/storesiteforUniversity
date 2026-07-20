@@ -1,0 +1,93 @@
+@model List<Microsoft.AspNetCore.Identity.IdentityUser>
+@{
+    ViewData["Title"] = "مدیریت کاربران";
+    var userRoles = (List<dynamic>)ViewBag.UserRoles;
+}
+
+<section class="page-section">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="bi bi-people"></i> مدیریت کاربران</h2>
+            <span class="badge bg-primary fs-6">@Model.Count کاربر</span>
+        </div>
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show">
+                @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <div class="table-responsive">
+            <table class="table table-hover admin-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>نام کاربری</th>
+                        <th>ایمیل</th>
+                        <th>نقش</th>
+                        <th>تاریخ ایجاد</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var ur in userRoles)
+                    {
+                        var user = ur.User;
+                        var roles = ur.Roles;
+                        var isAdmin = ur.IsAdmin;
+                        <tr>
+                            <td>@user.Id?.Substring(0, 8)...</td>
+                            <td>
+                                <strong>@user.UserName</strong>
+                                @if (isAdmin)
+                                {
+                                    <span class="badge bg-warning text-dark ms-1">ادمین</span>
+                                }
+                            </td>
+                            <td>@user.Email</td>
+                            <td>
+                                @if (isAdmin)
+                                {
+                                    <span class="badge bg-warning text-dark">Admin</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">کاربر</span>
+                                }
+                            </td>
+                            <td>@(user.LockoutEnd?.ToString("yyyy/MM/dd") ?? "-")</td>
+                            <td>
+                                <form asp-controller="Admin" asp-action="ToggleAdmin" method="post" class="d-inline">
+                                    <input type="hidden" name="id" value="@user.Id" />
+                                    @if (isAdmin)
+                                    {
+                                        <button type="submit" class="btn btn-sm btn-outline-warning"
+                                                onclick="return confirm('آیا می‌خواهید سطح دسترسی ادمین را حذف کنید؟')">
+                                            <i class="bi bi-shield-minus"></i> حذف ادمین
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <button type="submit" class="btn btn-sm btn-outline-success"
+                                                onclick="return confirm('آیا می‌خواهید این کاربر را ادمین کنید؟')">
+                                            <i class="bi bi-shield-plus"></i> ادمین کردن
+                                        </button>
+                                    }
+                                </form>
+                                <form asp-controller="Admin" asp-action="DeleteUser" method="post" class="d-inline">
+                                    <input type="hidden" name="id" value="@user.Id" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                                            onclick="return confirm('آیا مطمئن هستید؟ این کاربر حذف خواهد شد.')">
+                                        <i class="bi bi-trash"></i> حذف
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

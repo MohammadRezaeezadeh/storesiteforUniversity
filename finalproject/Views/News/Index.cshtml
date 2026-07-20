@@ -1,0 +1,90 @@
+@model List<finalproject.Models.News>
+@{
+    ViewData["Title"] = "اخبار";
+}
+
+<section class="page-section">
+    <div class="container">
+        <div class="page-header text-center">
+            <h1 class="page-title"><i class="bi bi-newspaper"></i> اخبار</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center">
+                    <li class="breadcrumb-item"><a href="/">خانه</a></li>
+                    <li class="breadcrumb-item active">اخبار</li>
+                </ol>
+            </nav>
+        </div>
+
+        <div class="row">
+            <!-- Sidebar Filters -->
+            <div class="col-lg-3 mb-4">
+                <div class="filter-card">
+                    <h5 class="filter-title">
+                        <i class="bi bi-funnel"></i> دسته‌بندی‌ها
+                    </h5>
+                    <ul class="list-unstyled filter-list">
+                        <li>
+                            <a href="/News" class="@(ViewBag.SelectedCategory == null ? "active" : "")">
+                                <i class="bi bi-grid"></i> همه اخبار
+                            </a>
+                        </li>
+                        @foreach (var cat in (List<finalproject.Models.NewsCategory>)ViewBag.Categories)
+                        {
+                            <li>
+                                <a href="/News?categoryId=@cat.Id"
+                                   class="@(ViewBag.SelectedCategory == cat.Id ? "active" : "")">
+                                    <i class="bi bi-tag"></i> @cat.Name
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+
+            <!-- News Grid -->
+            <div class="col-lg-9">
+                @if (Model.Any())
+                {
+                    <div class="row g-4">
+                        @foreach (var news in Model)
+                        {
+                            <div class="col-md-6">
+                                <div class="product-card" style="height: auto;">
+                                    @if (!string.IsNullOrEmpty(news.ImageUrl))
+                                    {
+                                        <div class="product-image" style="aspect-ratio: 16/9;">
+                                            <img src="@news.ImageUrl" alt="@news.Title" />
+                                            <span class="product-category-badge">@news.Category.Name</span>
+                                        </div>
+                                    }
+                                    <div class="product-info">
+                                        <h5 class="product-name" style="font-size: 1.1rem;">@news.Title</h5>
+                                        <p class="text-muted small mb-2">
+                                            <i class="bi bi-person"></i> @news.AuthorName
+                                            <span class="mx-2">|</span>
+                                            <i class="bi bi-calendar"></i> @news.CreatedAt.ToString("yyyy/MM/dd")
+                                        </p>
+                                        <p class="text-muted small" style="line-height: 1.8;">
+                                            @(news.Content.Length > 150 ? news.Content.Substring(0, 150) + "..." : news.Content)
+                                        </p>
+                                        <a href="/News/Details/@news.Id" class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-arrow-left"></i> ادامه مطلب
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="empty-state">
+                        <i class="bi bi-newspaper"></i>
+                        <h4>خبری یافت نشد</h4>
+                        <p>هنوز خبری در این دسته‌بندی منتشر نشده است.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

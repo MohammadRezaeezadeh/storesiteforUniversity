@@ -1,0 +1,134 @@
+@model finalproject.ViewModels.CartViewModel
+@{
+    ViewData["Title"] = "سبد خرید";
+}
+
+<section class="page-section">
+    <div class="container">
+        <div class="page-header text-center">
+            <h1 class="page-title">سبد خرید</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center">
+                    <li class="breadcrumb-item"><a href="/">خانه</a></li>
+                    <li class="breadcrumb-item active">سبد خرید</li>
+                </ol>
+            </nav>
+        </div>
+
+        @if (Model.Items.Any())
+        {
+            <div class="cart-content">
+                <div class="table-responsive">
+                    <table class="table table-hover cart-table">
+                        <thead>
+                            <tr>
+                                <th>محصول</th>
+                                <th>قیمت</th>
+                                <th>تعداد</th>
+                                <th>جمع</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Items)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="cart-product-info">
+                                            <div class="cart-product-image">
+                                                @if (!string.IsNullOrEmpty(item.ProductImage))
+                                                {
+                                                    <img src="@item.ProductImage" alt="@item.ProductName" />
+                                                }
+                                                else
+                                                {
+                                                    <div class="cart-product-placeholder">
+                                                        <i class="bi bi-box-seam"></i>
+                                                    </div>
+                                                }
+                                            </div>
+                                            <div>
+                                                <h6>@item.ProductName</h6>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>@item.Price.ToString("N0") تومان</td>
+                                    <td>
+                                        <form asp-controller="Cart" asp-action="Update" method="post" class="d-inline">
+                                            <input type="hidden" name="productId" value="@item.ProductId" />
+                                            <div class="quantity-selector quantity-sm">
+                                                <button type="button" class="btn btn-outline-secondary btn-sm"
+                                                        onclick="updateCartQty(this, -1)">-</button>
+                                                <input type="number" name="quantity" value="@item.Quantity" min="1"
+                                                       class="form-control form-control-sm" />
+                                                <button type="button" class="btn btn-outline-secondary btn-sm"
+                                                        onclick="updateCartQty(this, 1)">+</button>
+                                            </div>
+                                        </form>
+                                    </td>
+                                    <td class="cart-subtotal">@item.Subtotal.ToString("N0") تومان</td>
+                                    <td>
+                                        <form asp-controller="Cart" asp-action="Remove" method="post" class="d-inline">
+                                            <input type="hidden" name="productId" value="@item.ProductId" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3" class="text-start fw-bold">جمع کل:</td>
+                                <td class="cart-total fw-bold">@Model.Total.ToString("N0") تومان</td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a href="/Products" class="btn btn-outline-primary">
+                        <i class="bi bi-arrow-right"></i> ادامه خرید
+                    </a>
+                    <div class="d-flex gap-2">
+                        <form asp-controller="Cart" asp-action="Clear" method="post">
+                            <button type="submit" class="btn btn-outline-danger">
+                                <i class="bi bi-trash"></i> خالی کردن سبد
+                            </button>
+                        </form>
+                        <a href="/Cart/Checkout" class="btn btn-primary btn-lg">
+                            <i class="bi bi-credit-card"></i> تکمیل خرید
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                <i class="bi bi-cart-x"></i>
+                <h4>سبد خرید شما خالی است</h4>
+                <p>محصولات مورد علاقه خود را به سبد خرید اضافه کنید.</p>
+                <a href="/Products" class="btn btn-primary">
+                    <i class="bi bi-bag"></i> مشاهده محصولات
+                </a>
+            </div>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        function updateCartQty(btn, delta) {
+            var container = btn.closest('.quantity-selector');
+            var input = container.querySelector('input[type="number"]');
+            var val = parseInt(input.value) + delta;
+            if (val >= 1) {
+                input.value = val;
+                input.closest('form').submit();
+            }
+        }
+    </script>
+}

@@ -1,0 +1,64 @@
+@model finalproject.Models.News
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<section class="page-section">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">خانه</a></li>
+                <li class="breadcrumb-item"><a href="/News">اخبار</a></li>
+                <li class="breadcrumb-item"><a href="/News?categoryId=@Model.NewsCategoryId">@Model.Category.Name</a></li>
+                <li class="breadcrumb-item active">@Model.Title</li>
+            </ol>
+        </nav>
+
+        <div class="row g-5">
+            <div class="col-lg-8">
+                <div class="admin-form-card">
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <img src="@Model.ImageUrl" alt="@Model.Title" class="img-fluid rounded mb-4" style="width:100%;max-height:400px;object-fit:cover;" />
+                    }
+
+                    <span class="product-detail-category mb-3 d-inline-block">@Model.Category.Name</span>
+
+                    <h1 style="font-size: 1.8rem; font-weight: 800; color: var(--gray-900); margin-bottom: 15px;">@Model.Title</h1>
+
+                    <div class="d-flex align-items-center gap-3 text-muted mb-4">
+                        <span><i class="bi bi-person"></i> @Model.AuthorName</span>
+                        <span><i class="bi bi-calendar"></i> @Model.CreatedAt.ToString("yyyy/MM/dd")</span>
+                    </div>
+
+                    <div style="line-height: 2; font-size: 1.05rem;">
+                        @Html.Raw(Model.Content.Replace("\n", "<br>"))
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                @if (((List<finalproject.Models.News>)ViewBag.RelatedNews).Any())
+                {
+                    <div class="admin-form-card">
+                        <h5 class="mb-3"><i class="bi bi-link-45deg"></i> اخبار مرتبط</h5>
+                        @foreach (var related in (List<finalproject.Models.News>)ViewBag.RelatedNews)
+                        {
+                            <div class="d-flex gap-3 mb-3 pb-3 border-bottom">
+                                @if (!string.IsNullOrEmpty(related.ImageUrl))
+                                {
+                                    <img src="@related.ImageUrl" alt="" style="width:80px;height:60px;object-fit:cover;border-radius:8px;flex-shrink:0;" />
+                                }
+                                <div>
+                                    <a href="/News/Details/@related.Id" class="fw-bold" style="font-size:0.9rem;">@related.Title</a>
+                                    <br />
+                                    <small class="text-muted">@related.CreatedAt.ToString("yyyy/MM/dd")</small>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

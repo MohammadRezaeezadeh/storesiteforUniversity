@@ -1,0 +1,45 @@
+@model List<finalproject.Models.StaticText>
+@{
+    ViewData["Title"] = "مدیریت متن‌های استاتیک";
+}
+
+<section class="page-section">
+    <div class="container">
+        <h2 class="mb-4">مدیریت متن‌های استاتیک</h2>
+        <p class="text-muted mb-4">متن‌های استاتیک از دیتابیس خوانده می‌شوند. می‌توانید آن‌ها را ویرایش کنید.</p>
+
+        <div class="table-responsive">
+            <table class="table table-hover admin-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>کلید</th>
+                        <th>مقدار فعلی</th>
+                        <th>زبان</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var text in Model)
+                    {
+                        <tr>
+                            <td>@text.Id</td>
+                            <td><code>@text.Key</code></td>
+                            <td>
+                                <form asp-controller="Admin" asp-action="UpdateText" method="post" class="d-flex gap-2">
+                                    <input type="hidden" name="id" value="@text.Id" />
+                                    <input type="text" name="value" value="@text.Value" class="form-control form-control-sm" />
+                                    <button type="submit" class="btn btn-sm btn-primary">
+                                        <i class="bi bi-check"></i>
+                                    </button>
+                                </form>
+                            </td>
+                            <td>@text.Language</td>
+                            <td></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

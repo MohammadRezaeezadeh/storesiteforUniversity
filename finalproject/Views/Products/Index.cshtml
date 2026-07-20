@@ -1,0 +1,176 @@
+@model List<finalproject.Models.Product>
+@{
+    ViewData["Title"] = "محصولات";
+}
+
+<section class="page-section">
+    <div class="container">
+        <div class="page-header text-center">
+            <h1 class="page-title">محصولات</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center">
+                    <li class="breadcrumb-item"><a href="/">خانه</a></li>
+                    <li class="breadcrumb-item active">محصولات</li>
+                </ol>
+            </nav>
+        </div>
+
+        <div class="row">
+            <!-- Sidebar Filters -->
+            <div class="col-lg-3 mb-4">
+                <div class="filter-card">
+                    <h5 class="filter-title">
+                        <i class="bi bi-funnel"></i> فیلترها
+                    </h5>
+
+                    <!-- Search -->
+                    <div class="filter-section">
+                        <h6>جستجو</h6>
+                        <form method="get" action="/Products">
+                            @if (ViewBag.SelectedCategory != null)
+                            {
+                                <input type="hidden" name="categoryId" value="@ViewBag.SelectedCategory" />
+                            }
+                            <div class="input-group input-group-sm">
+                                <input type="text" class="form-control" name="search" value="@ViewBag.Search"
+                                       placeholder="نام محصول را جستجو کنید...">
+                                <button class="btn btn-primary" type="submit">
+                                    <i class="bi bi-search"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Categories -->
+                    <div class="filter-section">
+                        <h6>دسته‌بندی</h6>
+                        <ul class="list-unstyled filter-list">
+                            <li>
+                                <a href="/Products" class="@(ViewBag.SelectedCategory == null ? "active" : "")">
+                                    <i class="bi bi-grid"></i> همه دسته‌بندی‌ها
+                                </a>
+                            </li>
+                            @foreach (var cat in (List<finalproject.Models.Category>)ViewBag.Categories)
+                            {
+                                <li>
+                                    <a href="/Products?categoryId=@cat.Id"
+                                       class="@(ViewBag.SelectedCategory == cat.Id ? "active" : "")">
+                                        <i class="bi bi-tag"></i> @cat.Name
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+
+                    <!-- Sort -->
+                    <div class="filter-section">
+                        <h6>مرتب‌سازی</h6>
+                        <ul class="list-unstyled filter-list">
+                            <li>
+                                <a href="/Products?categoryId=@ViewBag.SelectedCategory&search=@ViewBag.Search&sort=newest"
+                                   class="@(ViewBag.Sort == "newest" || ViewBag.Sort == null ? "active" : "")">
+                                    <i class="bi bi-clock"></i> جدیدترین
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/Products?categoryId=@ViewBag.SelectedCategory&search=@ViewBag.Search&sort=price_low"
+                                   class="@(ViewBag.Sort == "price_low" ? "active" : "")">
+                                    <i class="bi bi-arrow-down"></i> ارزان‌ترین
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/Products?categoryId=@ViewBag.SelectedCategory&search=@ViewBag.Search&sort=price_high"
+                                   class="@(ViewBag.Sort == "price_high" ? "active" : "")">
+                                    <i class="bi bi-arrow-up"></i> گران‌ترین
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="col-lg-9">
+                @if (Model.Any())
+                {
+                    <div class="products-grid">
+                        <div class="row g-4">
+                            @foreach (var product in Model)
+                            {
+                                <div class="col-md-4 col-6">
+                                    <div class="product-card">
+                                        <div class="product-image">
+                                            @if (!string.IsNullOrEmpty(product.ImageUrl))
+                                            {
+                                                <img src="@product.ImageUrl" alt="@product.Name" />
+                                            }
+                                            else
+                                            {
+                                                <div class="product-placeholder">
+                                                    <i class="bi bi-box-seam"></i>
+                                                </div>
+                                            }
+                                            <span class="product-category-badge">@product.Category.Name</span>
+                                            @if (product.Stock > 0)
+                                            {
+                                                <span class="product-stock-badge in-stock">موجود</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="product-stock-badge out-of-stock">ناموجود</span>
+                                            }
+                                        </div>
+                                        <div class="product-info">
+                                            <h6 class="product-name">@product.Name</h6>
+                                            @{
+                                                var ratings = (Dictionary<int, double>)ViewBag.Ratings;
+                                                var avgRating = ratings.ContainsKey(product.Id) ? ratings[product.Id] : 0.0;
+                                            }
+                                            @if (avgRating > 0)
+                                            {
+                                                <div class="mb-1">
+                                                    @for (int i = 1; i <= 5; i++)
+                                                    {
+                                                        <i class="bi bi-star@(i <= (int)avgRating ? "-fill text-warning" : " text-muted")" style="font-size:0.75rem;"></i>
+                                                    }
+                                                    <span class="text-muted small">(@avgRating)</span>
+                                                </div>
+                                            }
+                                            <p class="product-description text-muted small">@(product.Description?.Length > 80 ? product.Description.Substring(0, 80) + "..." : product.Description)</p>
+                                            <div class="product-price">
+                                                @product.Price.ToString("N0") تومان
+                                            </div>
+                                            <div class="product-actions">
+                                                <a href="/Products/Details/@product.Id" class="btn btn-sm btn-outline-primary">
+                                                    مشاهده جزئیات
+                                                </a>
+                                                @if (product.Stock > 0)
+                                                {
+                                                    <form asp-controller="Cart" asp-action="Add" method="post" class="d-inline">
+                                                        <input type="hidden" name="productId" value="@product.Id" />
+                                                        <button type="submit" class="btn btn-sm btn-primary add-to-cart-btn">
+                                                            <i class="bi bi-cart-plus"></i>
+                                                        </button>
+                                                    </form>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="empty-state">
+                        <i class="bi bi-search"></i>
+                        <h4>محصولی یافت نشد</h4>
+                        <p>متأسفانه محصولی با این مشخصات یافت نشد.</p>
+                        <a href="/Products" class="btn btn-primary">مشاهده همه محصولات</a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

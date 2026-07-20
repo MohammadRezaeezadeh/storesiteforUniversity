@@ -1,0 +1,99 @@
+@model finalproject.Models.Ticket
+@{
+    ViewData["Title"] = $"جزئیات تیکت #{Model.Id}";
+    var replies = (List<finalproject.Models.TicketReply>)ViewBag.Replies;
+}
+
+<section class="page-section">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="bi bi-headset"></i> تیکت #@Model.Id - @Model.Title</h2>
+            <a href="/Admin/Tickets" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-right"></i> بازگشت
+            </a>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="admin-form-card">
+                    <h5 class="mb-3"><i class="bi bi-chat-left-text"></i> توضیحات</h5>
+                    <div class="p-3 bg-light rounded mb-4">
+                        <p>@Model.Description</p>
+                        <small class="text-muted">@Model.CreatedAt.ToString("yyyy/MM/dd HH:mm")</small>
+                    </div>
+
+                    @if (replies.Any())
+                    {
+                        <h5 class="mb-3"><i class="bi bi-reply"></i> پاسخ‌ها</h5>
+                        @foreach (var reply in replies)
+                        {
+                            <div class="p-3 @(reply.IsAdmin ? "bg-primary bg-opacity-10 border-end border-primary" : "bg-light") rounded mb-3">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <strong>
+                                        @if (reply.IsAdmin)
+                                        {
+                                            <i class="bi bi-shield-check text-primary"></i> <span class="text-primary">مدیر</span>
+                                        }
+                                        else
+                                        {
+                                            @:<i class="bi bi-person"></i> کاربر
+                                        }
+                                    </strong>
+                                    <small class="text-muted">@reply.CreatedAt.ToString("yyyy/MM/dd HH:mm")</small>
+                                </div>
+                                <p class="mb-0">@reply.Message</p>
+                            </div>
+                        }
+                    }
+
+                    <h5 class="mb-3 mt-4"><i class="bi bi-reply-fill"></i> پاسخ جدید</h5>
+                    <form asp-controller="Admin" asp-action="ReplyToTicket" method="post">
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <div class="mb-3">
+                            <textarea name="message" class="form-control" rows="4" required placeholder="پاسخ خود را بنویسید..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-send"></i> ارسال پاسخ
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="admin-form-card">
+                    <h5 class="mb-3"><i class="bi bi-info-circle"></i> اطلاعات تیکت</h5>
+                    <div class="mb-3">
+                        <strong>وضعیت فعلی:</strong>
+                        @switch (Model.Status)
+                        {
+                            case "Open":
+                                <span class="badge bg-warning">باز</span>
+                                break;
+                            case "Replied":
+                                <span class="badge bg-info">پاسخ داده شده</span>
+                                break;
+                            case "Closed":
+                                <span class="badge bg-secondary">بسته شده</span>
+                                break;
+                        }
+                    </div>
+
+                    <form asp-controller="Admin" asp-action="UpdateTicketStatus" method="post">
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <div class="mb-3">
+                            <select name="status" class="form-select">
+                                <option value="Open">باز</option>
+                                <option value="Replied">پاسخ داده شده</option>
+                                <option value="Closed">بسته شده</option>
+                            </select>
+                            <script>document.querySelector('select[name="status"]').value='@Model.Status';</script>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-check-lg"></i> تغییر وضعیت
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

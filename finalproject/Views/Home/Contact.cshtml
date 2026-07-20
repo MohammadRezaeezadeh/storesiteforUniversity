@@ -1,0 +1,82 @@
+@using finalproject.Data
+@inject AppDbContext DbCtx
+@{
+    ViewData["Title"] = "تماس با ما";
+    var siteAddress = DbCtx.SiteSettings.FirstOrDefault(s => s.Key == "contact_address")?.Value ?? "";
+    var sitePhone = DbCtx.SiteSettings.FirstOrDefault(s => s.Key == "contact_phone")?.Value ?? "";
+    var siteEmail = DbCtx.SiteSettings.FirstOrDefault(s => s.Key == "contact_email")?.Value ?? "";
+}
+
+<section class="page-section">
+    <div class="container">
+        <div class="page-header text-center">
+            <h1 class="page-title">تماس با ما</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center">
+                    <li class="breadcrumb-item"><a href="/">خانه</a></li>
+                    <li class="breadcrumb-item active">تماس با ما</li>
+                </ol>
+            </nav>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="contact-form-card">
+                    <h3>ارسال پیام</h3>
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">نام</label>
+                            <input type="text" class="form-control" placeholder="نام خود را وارد کنید" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">ایمیل</label>
+                            <input type="email" class="form-control" placeholder="ایمیل خود را وارد کنید" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">موضوع</label>
+                            <input type="text" class="form-control" placeholder="موضوع پیام" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">پیام</label>
+                            <textarea class="form-control" rows="5" placeholder="پیام خود را بنویسید..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">ارسال پیام</button>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="contact-info-card">
+                    <h3>اطلاعات تماس</h3>
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="bi bi-geo-alt"></i></div>
+                        <div>
+                            <h6>آدرس</h6>
+                            <p>@siteAddress</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="bi bi-telephone"></i></div>
+                        <div>
+                            <h6>تلفن</h6>
+                            <p>@sitePhone</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="bi bi-envelope"></i></div>
+                        <div>
+                            <h6>ایمیل</h6>
+                            <p>@siteEmail</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="bi bi-clock"></i></div>
+                        <div>
+                            <h6>ساعت کاری</h6>
+                            <p>شنبه تا پنجشنبه - ۹ صبح تا ۶ عصر</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,100 @@
+@model finalproject.ViewModels.OrderConfirmationViewModel
+@{
+    ViewData["Title"] = "سفارش ثبت شد";
+}
+
+<section class="page-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Success Banner -->
+                <div class="confirmation-card">
+                    <div class="confirmation-header">
+                        <div class="confirmation-icon">
+                            <i class="bi bi-check-circle-fill"></i>
+                        </div>
+                        <h2>سفارش شما با موفقیت ثبت شد!</h2>
+                        <p class="text-muted">شماره سفارش: <strong>#@Model.OrderId</strong></p>
+                    </div>
+
+                    <!-- Order Info -->
+                    <div class="confirmation-info-grid">
+                        <div class="confirmation-info-item">
+                            <i class="bi bi-calendar3"></i>
+                            <div>
+                                <small class="text-muted">تاریخ سفارش</small>
+                                <strong>@Model.CreatedAt.ToString("yyyy/MM/dd - HH:mm")</strong>
+                            </div>
+                        </div>
+                        <div class="confirmation-info-item">
+                            <i class="bi bi-geo-alt"></i>
+                            <div>
+                                <small class="text-muted">آدرس ارسال</small>
+                                <strong>@Model.Address</strong>
+                            </div>
+                        </div>
+                        <div class="confirmation-info-item">
+                            <i class="bi bi-telephone"></i>
+                            <div>
+                                <small class="text-muted">تلفن</small>
+                                <strong>@Model.Phone</strong>
+                            </div>
+                        </div>
+                        <div class="confirmation-info-item">
+                            <i class="bi bi-credit-card"></i>
+                            <div>
+                                <small class="text-muted">مبلغ</small>
+                                <strong class="text-primary">@Model.TotalAmount.ToString("N0") تومان</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Items -->
+                    <div class="confirmation-items">
+                        <h5><i class="bi bi-bag"></i> اقلام سفارش</h5>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>محصول</th>
+                                    <th>تعداد</th>
+                                    <th>قیمت</th>
+                                    <th>جمع</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.Items)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-2">
+                                                @if (!string.IsNullOrEmpty(item.ProductImage))
+                                                {
+                                                    <img src="@item.ProductImage" alt="@item.ProductName"
+                                                         style="width:40px;height:40px;object-fit:cover;border-radius:6px;" />
+                                                }
+                                                <span>@item.ProductName</span>
+                                            </div>
+                                        </td>
+                                        <td>@item.Quantity</td>
+                                        <td>@item.Price.ToString("N0") تومان</td>
+                                        <td class="fw-bold text-primary">@item.Subtotal.ToString("N0") تومان</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="confirmation-actions">
+                        <a href="/Products" class="btn btn-primary btn-lg">
+                            <i class="bi bi-bag"></i> ادامه خرید
+                        </a>
+                        <a href="/" class="btn btn-outline-secondary btn-lg">
+                            <i class="bi bi-house"></i> بازگشت به خانه
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

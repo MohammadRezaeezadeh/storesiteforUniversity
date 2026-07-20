@@ -1,0 +1,147 @@
+@using finalproject.Services
+@using finalproject.Data
+@inject AppDbContext DbCtx
+@{
+    var siteName = DbCtx.SiteSettings.FirstOrDefault(s => s.Key == "site_name")?.Value ?? "فروشگاه آنلاین";
+    var siteDesc = DbCtx.SiteSettings.FirstOrDefault(s => s.Key == "site_description")?.Value ?? "بهترین محصولات با بهترین قیمت";
+    var siteEmail = DbCtx.SiteSettings.FirstOrDefault(s => s.Key == "contact_email")?.Value ?? "";
+    var sitePhone = DbCtx.SiteSettings.FirstOrDefault(s => s.Key == "contact_phone")?.Value ?? "";
+    var siteAddress = DbCtx.SiteSettings.FirstOrDefault(s => s.Key == "contact_address")?.Value ?? "";
+    var footerText = DbCtx.SiteSettings.FirstOrDefault(s => s.Key == "footer_text")?.Value ?? "تمامی حقوق برای فروشگاه آنلاین محفوظ است.";
+    var socialInstagram = DbCtx.SiteSettings.FirstOrDefault(s => s.Key == "social_instagram")?.Value ?? "#";
+    var socialTelegram = DbCtx.SiteSettings.FirstOrDefault(s => s.Key == "social_telegram")?.Value ?? "#";
+}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - @siteName</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="~/css/site.css" rel="stylesheet" />
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark shop-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-shop"></i>
+                @siteName
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">خانه</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Products">محصولات</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            دسته‌بندی‌ها
+                        </a>
+                        <ul class="dropdown-menu" dir="rtl">
+                            <li><a class="dropdown-item" href="/Products">همه محصولات</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="/Products?categoryId=1">الکترونیک</a></li>
+                            <li><a class="dropdown-item" href="/Products?categoryId=2">پوشاک</a></li>
+                            <li><a class="dropdown-item" href="/Products?categoryId=3">کتاب</a></li>
+                            <li><a class="dropdown-item" href="/Products?categoryId=4">خانه و آشپزخانه</a></li>
+                            <li><a class="dropdown-item" href="/Products?categoryId=5">ورزشی</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/News">اخبار</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Home/About">درباره ما</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Home/Contact">تماس با ما</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <!-- Cart -->
+                    <a href="/Cart" class="btn btn-outline-light position-relative cart-btn">
+                        <i class="bi bi-cart3"></i>
+                        <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                              style="display:none;">0</span>
+                    </a>
+                    <!-- Auth -->
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer class="shop-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="footer-title">
+                        <i class="bi bi-shop"></i> @siteName
+                    </h5>
+                    <p class="text-muted">@siteDesc</p>
+                </div>
+                <div class="col-lg-2">
+                    <h6 class="footer-link-title">لینک‌های مفید</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="/">خانه</a></li>
+                        <li><a href="/Products">محصولات</a></li>
+                        <li><a href="/Home/About">درباره ما</a></li>
+                        <li><a href="/Home/Contact">تماس با ما</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="footer-link-title">دسته‌بندی‌ها</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="/Products?categoryId=1">الکترونیک</a></li>
+                        <li><a href="/Products?categoryId=2">پوشاک</a></li>
+                        <li><a href="/Products?categoryId=3">کتاب</a></li>
+                        <li><a href="/Products?categoryId=4">خانه و آشپزخانه</a></li>
+                        <li><a href="/Products?categoryId=5">ورزشی</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="footer-link-title">خبرنامه</h6>
+                    <p class="text-muted small">از جدیدترین محصولات و تخفیف‌ها باخبر شوید</p>
+                    <form asp-controller="Home" asp-action="Subscribe" method="post" class="d-flex">
+                        @Html.AntiForgeryToken()
+                        <input type="email" name="email" class="form-control" placeholder="ایمیل خود را وارد کنید" required>
+                        <button class="btn btn-primary" type="submit">عضویت</button>
+                    </form>
+                </div>
+            </div>
+            <hr class="footer-divider" />
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+                <p class="mb-0 text-muted small">
+                    @footerText
+                </p>
+                <div class="social-links">
+                    <a href="@socialInstagram"><i class="bi bi-instagram"></i></a>
+                    <a href="@socialTelegram"><i class="bi bi-telegram"></i></a>
+                    <a href="#"><i class="bi bi-twitter-x"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="~/js/site.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

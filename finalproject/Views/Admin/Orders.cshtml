@@ -1,0 +1,86 @@
+@model List<finalproject.Models.Order>
+@{
+    ViewData["Title"] = "مدیریت سفارشات";
+}
+
+<section class="page-section">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="bi bi-receipt"></i> مدیریت سفارشات</h2>
+        </div>
+
+        <div class="mb-4">
+            <a href="/Admin/Orders" class="btn @(ViewBag.Status == null ? "btn-primary" : "btn-outline-primary") btn-sm">همه</a>
+            <a href="/Admin/Orders?status=Pending" class="btn @(ViewBag.Status == "Pending" ? "btn-warning" : "btn-outline-warning") btn-sm">در انتظار</a>
+            <a href="/Admin/Orders?status=Processing" class="btn @(ViewBag.Status == "Processing" ? "btn-info" : "btn-outline-info") btn-sm">در حال پردازش</a>
+            <a href="/Admin/Orders?status=Shipped" class="btn @(ViewBag.Status == "Shipped" ? "btn-primary" : "btn-outline-primary") btn-sm">ارسال شده</a>
+            <a href="/Admin/Orders?status=Delivered" class="btn @(ViewBag.Status == "Delivered" ? "btn-success" : "btn-outline-success") btn-sm">تحویل شده</a>
+            <a href="/Admin/Orders?status=Cancelled" class="btn @(ViewBag.Status == "Cancelled" ? "btn-danger" : "btn-outline-danger") btn-sm">لغو شده</a>
+        </div>
+
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover admin-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>کاربر</th>
+                            <th>مبلغ کل</th>
+                            <th>وضعیت</th>
+                            <th>تاریخ</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var order in Model)
+                        {
+                            <tr>
+                                <td>@order.Id</td>
+                                <td>@order.User?.UserName</td>
+                                <td>@order.TotalAmount.ToString("N0") تومان</td>
+                                <td>
+                                    @switch (order.Status)
+                                    {
+                                        case "Pending":
+                                            <span class="badge bg-warning">در انتظار</span>
+                                            break;
+                                        case "Processing":
+                                            <span class="badge bg-info">در حال پردازش</span>
+                                            break;
+                                        case "Shipped":
+                                            <span class="badge bg-primary">ارسال شده</span>
+                                            break;
+                                        case "Delivered":
+                                            <span class="badge bg-success">تحویل شده</span>
+                                            break;
+                                        case "Cancelled":
+                                            <span class="badge bg-danger">لغو شده</span>
+                                            break;
+                                        default:
+                                            <span class="badge bg-secondary">@order.Status</span>
+                                            break;
+                                    }
+                                </td>
+                                <td>@order.CreatedAt.ToString("yyyy/MM/dd HH:mm")</td>
+                                <td>
+                                    <a href="/Admin/OrderDetails/@order.Id" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye"></i> جزئیات
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                <i class="bi bi-receipt"></i>
+                <h4>سفارشی یافت نشد</h4>
+                <p>هنوز سفارشی ثبت نشده است.</p>
+            </div>
+        }
+    </div>
+</section>

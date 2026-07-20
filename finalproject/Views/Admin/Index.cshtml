@@ -1,0 +1,120 @@
+@{
+    ViewData["Title"] = "پنل مدیریت";
+}
+
+<section class="page-section">
+    <div class="container">
+        <div class="page-header text-center">
+            <h1 class="page-title"><i class="bi bi-speedometer2"></i> پنل مدیریت</h1>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-3 col-6">
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon"><i class="bi bi-box-seam"></i></div>
+                    <div class="admin-stat-number">@ViewBag.ProductCount</div>
+                    <div class="admin-stat-label">محصولات</div>
+                    <a href="/Admin/Products" class="btn btn-primary btn-sm mt-2">مدیریت</a>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon"><i class="bi bi-tags"></i></div>
+                    <div class="admin-stat-number">@ViewBag.CategoryCount</div>
+                    <div class="admin-stat-label">دسته‌بندی‌ها</div>
+                    <a href="/Admin/Categories" class="btn btn-primary btn-sm mt-2">مدیریت</a>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon"><i class="bi bi-receipt"></i></div>
+                    <div class="admin-stat-number">@ViewBag.OrderCount</div>
+                    <div class="admin-stat-label">سفارشات</div>
+                    <a href="/Admin/Orders" class="btn btn-primary btn-sm mt-2">مشاهده</a>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon"><i class="bi bi-people"></i></div>
+                    <div class="admin-stat-number">@ViewBag.UserCount</div>
+                    <div class="admin-stat-label">کاربران</div>
+                    <a href="/Admin/Users" class="btn btn-primary btn-sm mt-2">مدیریت</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-3">
+            <div class="col-md-3 col-6">
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon"><i class="bi bi-newspaper"></i></div>
+                    <div class="admin-stat-number">@ViewBag.NewsCount</div>
+                    <div class="admin-stat-label">اخبار</div>
+                    <a href="/Admin/News" class="btn btn-primary btn-sm mt-2">مدیریت</a>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon"><i class="bi bi-chat-dots"></i></div>
+                    <div class="admin-stat-number">@ViewBag.CommentCount</div>
+                    <div class="admin-stat-label">نظرات</div>
+                    <a href="/Admin/Comments" class="btn btn-primary btn-sm mt-2">مدیریت</a>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon"><i class="bi bi-headset"></i></div>
+                    <div class="admin-stat-number">@ViewBag.TicketCount</div>
+                    <div class="admin-stat-label">تیکت‌ها</div>
+                    <a href="/Admin/Tickets" class="btn btn-primary btn-sm mt-2">مدیریت</a>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon"><i class="bi bi-translate"></i></div>
+                    <div class="admin-stat-number">متن‌ها</div>
+                    <div class="admin-stat-label">مدیریت متن‌های استاتیک</div>
+                    <a href="/Admin/StaticTexts" class="btn btn-primary btn-sm mt-2">مدیریت</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-3">
+            <div class="col-md-3">
+                <a href="/Admin/Sliders" class="text-decoration-none">
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon"><i class="bi bi-images"></i></div>
+                        <div class="admin-stat-number" style="font-size:1rem;">اسلایدر</div>
+                        <div class="admin-stat-label">مدیریت تصاویر اسلایدر</div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3">
+                <a href="/Admin/NewsCategories" class="text-decoration-none">
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon"><i class="bi bi-bookmark"></i></div>
+                        <div class="admin-stat-number" style="font-size:1rem;">دسته اخبار</div>
+                        <div class="admin-stat-label">مدیریت دسته‌بندی اخبار</div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3">
+                <a href="/Admin/Settings" class="text-decoration-none">
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon"><i class="bi bi-gear"></i></div>
+                        <div class="admin-stat-number" style="font-size:1rem;">تنظیمات</div>
+                        <div class="admin-stat-label">تنظیمات سایت</div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3">
+                <a href="/Admin/CreateProduct" class="text-decoration-none">
+                    <div class="admin-stat-card" style="border: 2px dashed var(--primary); background: var(--primary-light);">
+                        <div class="admin-stat-icon"><i class="bi bi-plus-circle"></i></div>
+                        <div class="admin-stat-number" style="font-size:1.2rem;">محصول جدید</div>
+                        <div class="admin-stat-label">افزودن محصول جدید به فروشگاه</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

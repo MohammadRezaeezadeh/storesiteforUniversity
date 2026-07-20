@@ -1,0 +1,63 @@
+@{
+    ViewData["Title"] = "پنل مشتری";
+}
+
+<section class="page-section">
+    <div class="container">
+        <div class="page-header text-center">
+            <h1 class="page-title"><i class="bi bi-person-circle"></i> پنل مشتری</h1>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4 col-6">
+                <a href="/Customer/MyOrders" class="text-decoration-none">
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon"><i class="bi bi-receipt"></i></div>
+                        <div class="admin-stat-number">@ViewBag.OrderCount</div>
+                        <div class="admin-stat-label">سفارشات من</div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-6">
+                <a href="/Customer/Tickets" class="text-decoration-none">
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon"><i class="bi bi-headset"></i></div>
+                        <div class="admin-stat-number">@ViewBag.TicketCount</div>
+                        <div class="admin-stat-label">تیکت‌های من</div>
+                        @if ((int)ViewBag.OpenTickets > 0)
+                        {
+                            <span class="badge bg-warning mt-2">@ViewBag.OpenTickets باز</span>
+                        }
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-6">
+                <a href="/Customer/Profile" class="text-decoration-none">
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon"><i class="bi bi-person-gear"></i></div>
+                        <div class="admin-stat-number" style="font-size:1.2rem;">پروفایل</div>
+                        <div class="admin-stat-label">ویرایش اطلاعات کاربری</div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-6">
+                <a href="/Customer/ChangePassword" class="text-decoration-none">
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon"><i class="bi bi-key"></i></div>
+                        <div class="admin-stat-number" style="font-size:1.2rem;">تغییر رمز</div>
+                        <div class="admin-stat-label">تغییر رمز عبور</div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-6">
+                <a href="/Customer/CreateTicket" class="text-decoration-none">
+                    <div class="admin-stat-card" style="border: 2px dashed var(--primary); background: var(--primary-light);">
+                        <div class="admin-stat-icon"><i class="bi bi-plus-circle"></i></div>
+                        <div class="admin-stat-number" style="font-size:1.2rem;">تیکت جدید</div>
+                        <div class="admin-stat-label">ارسال درخواست پشتیبانی</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

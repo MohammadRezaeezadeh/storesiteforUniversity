@@ -1,0 +1,36 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    <div class="dropdown">
+        <a class="btn btn-outline-light btn-sm dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="bi bi-person-circle"></i>
+            @User.Identity?.Name
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end" dir="rtl">
+            <li><a class="dropdown-item" href="/Customer"><i class="bi bi-person-gear"></i> پنل مشتری</a></li>
+            <li><a class="dropdown-item" href="/Customer/MyOrders"><i class="bi bi-receipt"></i> سفارشات من</a></li>
+            <li><a class="dropdown-item" href="/Customer/Tickets"><i class="bi bi-headset"></i> تیکت‌های من</a></li>
+            @if (User.IsInRole("Admin"))
+            {
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="/Admin"><i class="bi bi-speedometer2"></i> پنل مدیریت</a></li>
+            }
+            <li><hr class="dropdown-divider"></li>
+            <li>
+                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                    <button type="submit" class="dropdown-item"><i class="bi bi-box-arrow-left"></i> خروج</button>
+                </form>
+            </li>
+        </ul>
+    </div>
+}
+else
+{
+    <div class="d-flex gap-2">
+        <a href="/Account/Login" class="btn btn-outline-light btn-sm">ورود</a>
+        <a href="/Account/Register" class="btn btn-primary btn-sm">ثبت‌نام</a>
+    </div>
+}

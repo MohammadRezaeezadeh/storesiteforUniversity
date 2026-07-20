@@ -1,0 +1,66 @@
+@using finalproject.Data
+@inject AppDbContext DbCtx
+@{
+    ViewData["Title"] = "درباره ما";
+    var siteName = DbCtx.SiteSettings.FirstOrDefault(s => s.Key == "site_name")?.Value ?? "فروشگاه آنلاین";
+    var siteDesc = DbCtx.SiteSettings.FirstOrDefault(s => s.Key == "site_description")?.Value ?? "";
+}
+
+<section class="page-section">
+    <div class="container">
+        <div class="page-header text-center">
+            <h1 class="page-title">درباره ما</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center">
+                    <li class="breadcrumb-item"><a href="/">خانه</a></li>
+                    <li class="breadcrumb-item active">درباره ما</li>
+                </ol>
+            </nav>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="about-content">
+                    <div class="about-icon">
+                        <i class="bi bi-shop"></i>
+                    </div>
+                    <h2>@siteName</h2>
+                    <p class="lead">
+                        @siteDesc
+                    </p>
+
+                    <div class="row g-4 mt-4">
+                        <div class="col-md-4 text-center">
+                            <div class="about-stat">
+                                <div class="about-stat-number">۱۰۰۰+</div>
+                                <div class="about-stat-label">محصول متنوع</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <div class="about-stat">
+                                <div class="about-stat-number">۵۰۰۰+</div>
+                                <div class="about-stat-label">مشتری راضی</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <div class="about-stat">
+                                <div class="about-stat-number">۱۰۰+</div>
+                                <div class="about-stat-label">برند معتبر</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-mission mt-5">
+                        <h3>چشم‌انداز ما</h3>
+                        <p>
+                            ما باور داریم که خرید آنلاین باید ساده، سریع و قابل اعتماد باشد.
+                            تیم ما با تلاش شبانه‌روزی تلاش می‌کند تا بهترین محصولات را با مناسب‌ترین قیمت‌ها
+                            در اختیار شما قرار دهد. از الکترونیک گرفته تا پوشاک و کتاب،
+                            همه چیز را در یک مکان پیدا خواهید کرد.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
